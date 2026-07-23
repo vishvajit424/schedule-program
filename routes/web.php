@@ -16,15 +16,15 @@ Route::controller(LoginRegisterController::class)->group(function() {
     Route::get('/dashboard', function () {
         return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
     })->name('dashboard');
-    
+    // calender pages
+    Route::get('/speakers', function () {
+        return view('pages.speakers.speakers-list', ['title' => 'Speakers']);
+    })->name('speakers');
 });
 
 
 
-// calender pages
-Route::get('/calendar', function () {
-    return view('pages.calender', ['title' => 'Calendar']);
-})->name('calendar');
+
 
 // profile pages
 Route::get('/profile', function () {

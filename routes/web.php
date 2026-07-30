@@ -10,9 +10,11 @@ Route::controller(LoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
     Route::post('/store', 'store')->name('store');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
-    Route::get('/home', 'home')->name('home');
-    Route::get('/logout', 'logout')->name('logout');
-    // Admin panel pages
+
+});
+
+
+ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
     })->name('dashboard');
@@ -20,10 +22,35 @@ Route::controller(LoginRegisterController::class)->group(function() {
     Route::get('/speakers', function () {
         return view('pages.speakers.speakers-list', ['title' => 'Speakers']);
     })->name('speakers');
+    Route::get('/speaker/create', function () {
+        return view('pages.speakers.speakers-create', ['title' => 'Speakers Form']);
+    })->name('speakers.create');
+    // Hall pages
+     Route::get('/halls', function () {
+        return view('pages.halls.halls-list', ['title' => 'Halls List']);
+    })->name('halls');
+    Route::get('/hall/create', function () {
+        return view('pages.halls.halls-create', ['title' => 'Halls Form']);
+    })->name('halls.create');
+    // Sessions pages
+    Route::get('/sessions', function () {
+        return view('pages.sessions.sessions-list', ['title' => 'Sessions']);
+    })->name('sessions');
+    Route::get('/session/create', function () {
+        return view('pages.sessions.sessions-list', ['title' => 'Sessions']);
+    })->name('sessions.create');
+
+    // Track pages
+    Route::get('/tracks', function () {
+        return view('pages.tracks.tracks-list', ['title' => 'Tracks']);
+    })->name('tracks');
+    Route::get('/tracks/create', function () {
+        return view('pages.tracks.tracks-list', ['title' => 'Tracks']);
+    })->name('tracks.create');
+
+    Route::get('/home', [LoginRegisterController::class, 'home'])->name('home');
+    Route::post('/logout', [LoginRegisterController::class, 'logout'])->name('logout');
 });
-
-
-
 
 
 // profile pages

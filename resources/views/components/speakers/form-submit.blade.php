@@ -1,10 +1,13 @@
+<form method="POST" action="{{route('speaker.store')}}" enctype="multipart/form-data"> 
+    @csrf
 <x-common.component-card title="Add New Speaker">
     <!-- Elements -->
+    
     <div>
         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
             Full name
         </label>
-        <input type="text" placeholder="Enter Full Name"
+        <input type="text" name="fullname" placeholder="Enter Full Name"
             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
     </div>
 
@@ -13,7 +16,7 @@
         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
             Email
         </label>
-        <input type="email" placeholder="info@gmail.com"
+        <input type="email" name="email" placeholder="info@gmail.com"
             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
     </div>
     <!-- Elements -->
@@ -21,7 +24,7 @@
         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
             Phone No
         </label>
-        <input type="text" placeholder="Enter Phone No"
+        <input type="text" name="phone_no" placeholder="Enter Phone No"
             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
     </div>
      <!-- Elements -->
@@ -29,7 +32,7 @@
         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
            Country
         </label>
-        <input type="text" placeholder="Enter Country"
+        <input type="text" name="country" placeholder="Enter Country"
             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30" />
     </div>
         <!-- Dropzone -->
@@ -65,6 +68,7 @@
         }"
         class="transition border border-gray-300 border-dashed cursor-pointer dark:hover:border-brand-500 dark:border-gray-700 rounded-xl hover:border-brand-500"
     >
+
         <div 
             @drop.prevent="handleDrop($event)"
             @dragover.prevent="isDragging = true"
@@ -82,7 +86,7 @@
                 type="file" 
                 @change="handleFiles(Array.from($event.target.files)); $event.target.value = ''"
                 accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                multiple
+                name="profile_img"
                 class="hidden"
                 @click.stop
             />
@@ -109,8 +113,8 @@
 
                 <!-- Text Content -->
                 <h4 class="mb-3 font-semibold text-gray-800 text-theme-xl dark:text-white/90">
-                    <span x-show="!isDragging">Drag & Drop Files Here</span>
-                    <span x-show="isDragging" x-cloak>Drop Files Here</span>
+                    <span x-show="!isDragging">Drag & Drop Speaker Image Here</span>
+                    <span x-show="isDragging" x-cloak>Drop Speaker Image Here</span>
                 </h4>
 
                 <span class="text-center mb-5 block w-full max-w-[290px] text-sm text-gray-700 dark:text-gray-400">
@@ -154,8 +158,9 @@
 
 <button class="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-4 py-3 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300" type="button">
 Draft</button>
-<button class="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-5 py-3.5 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300" type="button">
+<button class="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-5 py-3.5 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300" type="Submit">
  Submit</button>
        
 </div>
 </x-common.component-card>
+</form>

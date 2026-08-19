@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\Auth\LoginRegisterController;
 
 Route::controller(LoginRegisterController::class)->group(function() {
@@ -19,12 +20,11 @@ Route::controller(LoginRegisterController::class)->group(function() {
         return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
     })->name('dashboard');
     // calender pages
-    Route::get('/speakers', function () {
-        return view('pages.speakers.speakers-list', ['title' => 'Speakers']);
-    })->name('speakers');
-    Route::get('/speaker/create', function () {
-        return view('pages.speakers.speakers-create', ['title' => 'Speakers Form']);
-    })->name('speakers.create');
+    Route::get('/speakers', [SpeakerController::class, 'index'])->name('speakers');
+    Route::get('/speaker/create', [SpeakerController::class, 'create'])->name('speakers.create');
+    Route::post('/speaker/store/', [SpeakerController::class, 'store'])->name('speaker.store');
+
+
     // Hall pages
      Route::get('/halls', function () {
         return view('pages.halls.halls-list', ['title' => 'Halls List']);
@@ -33,12 +33,15 @@ Route::controller(LoginRegisterController::class)->group(function() {
         return view('pages.halls.halls-create', ['title' => 'Halls Form']);
     })->name('halls.create');
     // Sessions pages
-    Route::get('/sessions', function () {
-        return view('pages.sessions.sessions-list', ['title' => 'Sessions']);
-    })->name('sessions');
+    Route::get('/sessions', [function () {
+            return view('pages.sessions.sessions-list', ['title' => 'Sessions']);
+        }])->name('sessions');
     Route::get('/session/create', function () {
-        return view('pages.sessions.sessions-list', ['title' => 'Sessions']);
+        return view('pages.sessions.sessions-create', ['title' => 'Sessions']);
     })->name('sessions.create');
+    Route::post('/session/store', function () {
+        return view('pages.sessions.sessions-create', ['title' => 'Sessions']);
+    })->name('sessions.store');
 
     // Track pages
     Route::get('/tracks', function () {
